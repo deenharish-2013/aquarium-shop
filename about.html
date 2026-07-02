@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butcher Store</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+    html,
+body {
+    overflow-x: hidden;
+            background-image: url(./assets/photos/back1.jpg);
+    background-size: cover
+}
+.navbar{
+    background-color:aquamarine;
+    padding:15px 30px;
+}
+
+.navbar-brand{
+    font-size:25px;
+    font-weight:bold;
+    color:grey;
+    font-family: 'Cinzel', serif;
+    margin-left: 1%;
+    text-shadow: 5px 5px 10px;
+}
+
+.navbar-nav .nav-link{
+    font-size:15px;
+    margin:0 10px;
+    color:green;
+    transition:0.3s;
+}
+
+.navbar-nav .nav-link:hover{
+    color:gold;
+}
+
+.search-box{
+    width:220px;
+}
+
+.cart-icon{
+    font-size:24px;
+    color:black;
+    margin-left:15px;
+    cursor:pointer;
+}
+
+.cart-icon:hover{
+    color:gold;
+}
+
+.products{
+    text-align: center;
+    margin-top: 1%;
+    color: #403d3d;
+    font-size: large;
+}
+.products button{
+    background-color: black;
+    color: #fff;
+    border-radius: 10px;
+}
+.footer{
+    background-color: black;
+    color:white;
+    padding:50px 20px 0;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.footer-section h3{
+    margin-bottom:15px;
+    color:grey;
+    font-family: 'Cinzel', serif;
+}
+
+.footer-section p{
+    line-height:1.8;
+}
+
+.footer-section ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-section ul li{
+    margin:10px 0;
+}
+
+.footer-section ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.footer-section ul li a:hover{
+    color:gold;
+}
+
+.social-icons{
+    margin-top:15px;
+}
+
+.social-icons a{
+    color:orange;
+    font-size:20px;
+    margin-right:15px;
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    color:gold;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    padding:20px;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+/* Mobile View */
+@media(max-width:600px){
+
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .social-icons{
+        justify-content:center;
+    }
+}
+
+.about{
+    display: flex;
+    flex-direction: column;
+    height: 800px;
+    width: 80%;
+    padding: 1%;
+    margin-left: 10%;
+    margin-bottom: 1%;
+    background-color: skyblue;
+    border-radius: 15px;
+    box-shadow: 1px 1px 10px 10px black;
+    margin-bottom: 2%;
+    margin-top: 2%;
+}
+.img img{
+    height: 370px;
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 1px 1px 15px 11px;
+}
+.story{
+    margin: 3%;
+    margin-left: 2%;
+    font-size: larger;
+    color: black;
+}
+
+/* Media Query for Mobile Devices */
+@media screen and (max-width: 600px){
+
+    .about{
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+        height: auto;
+    }
+
+    .about .img{
+        width: 100%;
+    }
+
+    .about .img img{
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+    }
+
+    .story{
+        width: 100%;
+        padding: 10px;
+    }
+
+    .story p{
+        font-size: 14px;
+        line-height: 1.7;
+        text-align: justify;
+    }
+
+    h1.text-primary{
+        font-size: 28px;
+        margin-bottom: 20px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow">
+    <div class="container">
+
+        <img src="assets/photos/petkadailogo.png" height="100px" width="100px" alt="#"><a class="navbar-brand" href="#">Aquarium Shop</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="collection.html">collection</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="track.html">Track your order</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="login.html">Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">offers</a>
+                </li>
+            </ul>
+
+            <form class="d-flex">
+                <input class="form-control me-2 search-box" type="search" placeholder="Search products...">
+                <button class="btn btn-outline-danger" type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<br>
+<center>
+    <h1 class="text-secondary">Our Story</h1></center>
+    <br>
+    <div data-aos="flip-left">
+    <div class="about">
+        <div class="img">
+    <img src="assets/photos/about.jpg" alt="img">
+</div>
+<div class="story">
+    <p>Welcome to Aquarium shop, your one-stop shop for all aquarium needs across India! Established in January 2021 and located in the beautiful city of Pondicherry, we pride ourselves on providing a seamless shopping experience both online and offline. Our commitment to customer satisfaction is unwavering, which is why we offer 24/7 support to build trust and ensure you have the best experience possible.
+
+</p>
+    <p>At Pet Kadai, we believe in delivering only the highest quality products to our customers. Our refund policies are designed to enhance trust and ensure your peace of mind while shopping with us. We guarantee prompt delivery, with most orders arriving within a day and a maximum of three to four days, all while ensuring the safety of your products.
+</p>
+    <p>Curious about our reputation? Our customers speak for us! Check out our reviews on Google to see why so many pet enthusiasts choose Pet Kadai for their aquarium needs.
+</p>
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<br>
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-section">
+            <h3>Aquarium Shop</h3>
+            <p>
+Pet Kadai offers top-quality pet products with fast delivery, secure payment, and 24/7 support, ensuring a trusted shopping experience.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>COMPANY</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Tearms & Policy</a></li>
+                <li><a href="#">Privacy & Policy</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Support -->
+        <div class="footer-section">
+            <h3>Our Products</h3>
+            <ul>
+                <li><a href="#">Live Fish</a></li>
+                <li><a href="#">Aqua Accessories</a></li>
+                <li><a href="#">Glass Tanks</a></li>
+                <li><a href="#">Fresh water Fish & plants</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>📍 Chennai, Tamil Nadu</p>
+            <p>📞 +91 99620 32034</p>
+            <p>✉ Aquariumshop@gmail.com</p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+    </div>
+<hr>
+    <div class="footer-bottom">
+        <p>© 2026 Aquarium Shop. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>

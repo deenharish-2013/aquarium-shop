@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Butcher Store</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+    html,
+body {
+    overflow-x: hidden;
+            background-image: url(./assets/photos/back.jpg);
+    background-size: cover
+}
+.navbar{
+    background-color:aquamarine;
+    padding:15px 30px;
+}
+
+.navbar-brand{
+    font-size:25px;
+    font-weight:bold;
+    color:grey;
+    font-family: 'Cinzel', serif;
+    margin-left: 1%;
+    text-shadow: 5px 5px 10px;
+}
+
+.navbar-nav .nav-link{
+    font-size:15px;
+    margin:0 10px;
+    color:green;
+    transition:0.3s;
+}
+
+.navbar-nav .nav-link:hover{
+    color:gold;
+}
+
+.search-box{
+    width:220px;
+}
+
+.cart-icon{
+    font-size:24px;
+    color:black;
+    margin-left:15px;
+    cursor:pointer;
+}
+
+.cart-icon:hover{
+    color:gold;
+}
+.img img{
+    width: 100%;
+    margin-top: 1%;
+
+}
+.products{
+    text-align: center;
+    margin-top: 1%;
+    color: #403d3d;
+    font-size: large;
+    background-color: wheat;
+    background-size: cover;
+    padding: 1%;
+    border-radius: 20px;
+    margin: 2%;
+}
+.products button{
+    background-color: black;
+    color: #fff;
+    border-radius: 10px;
+}
+.footer{
+    background-color: black;
+    color:white;
+    padding:50px 20px 0;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    max-width:1400px;
+    margin:auto;
+}
+
+.footer-section h3{
+    margin-bottom:15px;
+    color:grey;
+    font-family: 'Cinzel', serif;
+}
+
+.footer-section p{
+    line-height:1.8;
+}
+
+.footer-section ul{
+    list-style:none;
+    padding:0;
+}
+
+.footer-section ul li{
+    margin:10px 0;
+}
+
+.footer-section ul li a{
+    color:white;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.footer-section ul li a:hover{
+    color:gold;
+}
+
+.social-icons{
+    margin-top:15px;
+}
+
+.social-icons a{
+    color:orange;
+    font-size:20px;
+    margin-right:15px;
+    transition:0.3s;
+}
+
+.social-icons a:hover{
+    color:gold;
+}
+
+.footer-bottom{
+    text-align:center;
+    margin-top:30px;
+    padding:20px;
+    border-top:1px solid rgba(255,255,255,0.2);
+}
+
+/* Mobile View */
+@media(max-width:600px){
+
+    .footer-container{
+        grid-template-columns:1fr;
+        text-align:center;
+    }
+
+    .social-icons{
+        justify-content:center;
+    }
+}
+/* Mobile View - Up to 600px */
+@media screen and (max-width: 600px) {
+
+    /* Hero Image */
+    html,
+body {
+    overflow-x: hidden;
+}
+    .img img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    /* Section Heading */
+    html,
+body {
+    overflow-x: hidden;
+}
+    .products {
+        text-align: center;
+        padding: 20px 10px;
+    }
+
+    .products h3 {
+        font-size: 22px;
+    }
+
+    .products p {
+        font-size: 14px;
+    }
+
+    .products button {
+        padding: 8px 20px;
+        font-size: 14px;
+        margin-top: 10px;
+    }
+
+    /* Container */
+    .container {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    /* Cards */
+    .card {
+        margin-bottom: 20px;
+    }
+
+    .card img {
+        width: 100%;
+        height: auto;
+        object-fit: cover;
+    }
+
+    .card-body {
+        padding: 15px;
+    }
+
+    .card-body h4 {
+        font-size: 18px;
+        line-height: 1.4;
+    }
+
+    .card-body p {
+        font-size: 16px !important;
+    }
+
+    /* Force Single Column Layout */
+    .col-md-4,
+    .col-md-6 {
+        width: 100%;
+    }
+
+    /* Reduce spacing between rows */
+    .row {
+        row-gap: 15px;
+    }
+
+}
+.card-body button{
+    width: 100px;
+    background-color: black;
+    border-radius: 10px;
+    color: white;
+}
+
+.offer img{
+    height: 500px;
+    width: 60%;
+    margin-left: 20%;
+cursor: pointer;
+}
+
+</style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg shadow">
+    <div class="container">
+
+        <img src="assets/photos/petkadailogo.png" height="100px" width="100px" alt="#"><a class="navbar-brand" href="#">Aquarium Shop</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+
+            <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="collection.html">collection</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About Us</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="track.html">Track your order</a>
+                </li>
+
+                <li class="nav-item">
+                     <a class="nav-link" href="login.html">Login</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">offers</a>
+                </li>
+            </ul>
+
+            <form class="d-flex">
+                <input class="form-control me-2 search-box" type="search" placeholder="Search products...">
+                <button class="btn btn-outline-danger" type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+
+            <div class="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+            </div>
+
+        </div>
+    </div>
+</nav>
+<div data-aos="flip-left">
+<div class="products">
+    <h3>Worldwide Fish collections</h3>
+    <p><b>Farm water</b></p>
+</div>
+</div>
+<div data-aos="flip-right">
+<div class="offer">
+    <img src="assets/photos/gold.jpg" alt="#">
+</div>
+</div>
+<!--products-->
+<div class="container my-5">
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh.jpg" class="card-img-top" alt="Rose Bouquet">
+                <div class="card-body">
+                    <h4><b>Piano Snail|Each</b></h4>
+                    <p class="fs-5">Rs. 120.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh1.jpg" class="card-img-top" alt="Tulip Basket">
+                <div class="card-body">
+                    <h4><b>Black Venezula Cory| Each</b></h4>
+                    <p class="fs-5">Rs. 399.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh2.jpg" class="card-img-top" alt="Lily Arrangement">
+                <div class="card-body">
+                    <h4><b>Guianacara Dacrya | Each</b></h4>
+                    <p class="fs-5">Rs. 299.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh3.jpg" class="card-img-top" alt="Sunflower Bunch">
+                <div class="card-body">
+                    <h4><b>Leaf Fish 2.5" | Each</b></h4>
+                    <p class="fs-5">Rs. 90.00 </p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh4.jpg" class="card-img-top" alt="Orchid Pot">
+                <div class="card-body">
+                    <h4><b>Calico Ranchu /Each</b></h4>
+                    <p class="fs-5">Rs. 220.00G</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh5.jpg" class="card-img-top" alt="Mixed Flowers">
+                <div class="card-body">
+                    <h4><b>Veiltail zebra mixed colors | Each</b></h4>
+                    <p class="fs-5">Rs. 50.00</p>
+                    <button>View All</button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div data-aos="flip-left">
+<div class="products">
+    <h3>Worldwide Fish collections</h3>
+    <p><b>Fresh water</b></p>
+    
+</div>
+</div>
+<div data-aos="flip-right">
+<div class="offer">
+    <img src="assets/photos/fresh.jpg" alt="#">
+</div>
+</div>
+<!--products-->
+<div class="container my-5">
+    <div class="row g-4">
+
+        <!-- Card 1 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh7.jpg" class="card-img-top" alt="Rose Bouquet">
+                <div class="card-body">
+                    <h4><b>Green smoky pinoy Angel | Each</b></h4>
+                    <p class="fs-5">Rs. 220.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh8.jpg" class="card-img-top" alt="Tulip Basket">
+                <div class="card-body">
+                    <h4><b>Red shoulder severum | Each</b></h4>
+                    <p class="fs-5">Rs. 150.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh9.jpg" class="card-img-top" alt="Lily Arrangement">
+                <div class="card-body">
+                    <h4><b>Pearl arowana | Each</b></h4>
+                    <p class="fs-5">Rs. 4600.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh10.jpg" class="card-img-top" alt="Sunflower Bunch">
+                <div class="card-body">
+                    <h4><b>Albino Balloon Tiger Barb | Each</b></h4>
+                    <p class="fs-5">Rs. 120.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh11.jpg" class="card-img-top" alt="Orchid Pot">
+                <div class="card-body">
+                    <h4><b>Red pencil fish | Each</b></h4>
+                    <p class="fs-5">Rs. 120.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh15.jpg" class="card-img-top" alt="Mixed Flowers">
+                <div class="card-body">
+                    <h4><b>Silver shark fish | Each</b></h4>
+                    <p class="fs-5">Rs. 220.00</p>
+                    <button>View All</button>
+                </div>
+                </div>
+            </div>
+        </div>
+          <!-- Card 4 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh12.jpg" class="card-img-top" alt="Sunflower Bunch">
+                <div class="card-body">
+                    <h4><b>Albino full red guppy | Female</b></h4>
+                    <p class="fs-5">Rs. 120.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh13.jpg" class="card-img-top" alt="Orchid Pot">
+                <div class="card-body">
+                    <h4><b>Boxer Betta | Pair</b></h4>
+                    <p class="fs-5">Rs. 650.00</p>
+                    <button>Add</button>
+                </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="col-md-4">
+            <div class="card shadow h-100 text-center">
+                <div data-aos="fade-up">
+                <img src="assets/photos/fh14.jpg" class="card-img-top" alt="Mixed Flowers">
+                <div class="card-body">
+                    <h4><b>Flag Fish | Each</b></h4>
+                    <p class="fs-5">Rs. 50.00</p>
+                    <button>View All</button>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- About -->
+        <div class="footer-section">
+            <h3>Aquarium Shop</h3>
+            <p>
+Pet Kadai offers top-quality pet products with fast delivery, secure payment, and 24/7 support, ensuring a trusted shopping experience.
+            </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-section">
+            <h3>COMPANY</h3>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Tearms & Policy</a></li>
+                <li><a href="#">Privacy & Policy</a></li>
+                <li><a href="#">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <!-- Customer Support -->
+        <div class="footer-section">
+            <h3>Our Products</h3>
+            <ul>
+                <li><a href="#">Live Fish</a></li>
+                <li><a href="#">Aqua Accessories</a></li>
+                <li><a href="#">Glass Tanks</a></li>
+                <li><a href="#">Fresh water Fish & plants</a></li>
+            </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>📍 Chennai, Tamil Nadu</p>
+            <p>📞 +91 99620 32034</p>
+            <p>✉ Aquariumshop@gmail.com</p>
+
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-x-twitter"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+
+    </div>
+<hr>
+    <div class="footer-bottom">
+        <p>© 2026 Aquarium Shop. All Rights Reserved.</p>
+    </div>
+</footer>
+
+<!-- Font Awesome -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+</body>
+</html>
